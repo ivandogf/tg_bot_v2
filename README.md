@@ -1,107 +1,91 @@
-# 🤖 Telegram Bot для обучения C# 
+# Telegram Bot for Learning C#
 
-Обучающий Telegram-бот для изучения основ языка программирования C#. Проект предлагает интерактивное обучение, совмещающее теоретические материалы и практические тесты с системой уровней и баллов.
+An educational Telegram bot for learning the fundamentals of C#. The project offers interactive learning that combines theory lessons and practical quizzes with a level and points system.
 
-## Основной функционал
+## Key Features
 
-*   **📖 Изучение теории:** Текстовые уроки с поддержкой HTML-форматирования Telegram.
-*   **🧠 Интерактивное тестирование:** Тесты с вариантами ответов (Inline-кнопки). За каждый правильный ответ начисляются баллы (по умолчанию 10 баллов).
-*   **📈 Система прогрессии:** Переход на следующий уровень сложности происходит автоматически при достижении заданного порога баллов , который настраивается индивидуально для каждого уровня.
-*   **🛠 Панель администратора:** Встроенная админка на базе FSM (Машины состояний) для добавления, редактирования и удаления вопросов прямо через интерфейс бота, без необходимости лезть в код базы данных.
-*   **💾 Хранение данных:**  Aрхитектура с использованием JSON для хранения контента и прогресса пользователей.
+- **Theory Lessons:** Text-based lessons with support for Telegram HTML formatting.
+- **Interactive Quizzes:** Multiple-choice quizzes with inline buttons. Each correct answer earns points (10 points by default).
+- **Progression System:** Users automatically advance to the next difficulty level when they reach a points threshold configured individually for each level.
+- **Admin Panel:** A built-in FSM (Finite State Machine) admin panel for adding, editing, and deleting questions directly through the bot interface, without modifying code or editing data files manually.
+- **Data Storage:** A JSON-based architecture for storing content and user progress.
 
-## 🤖 Попробовать бота
+## Technologies and Libraries
 
-<div align="center">
+- **Language:** Python 3.11.9
+- **Framework:** [aiogram 3.x](https://docs.aiogram.dev/) (an asynchronous framework for the Telegram API)
+- **Architecture:** FSM (Finite State Machine), Routers
+- **Environment Variable Management:** `python-dotenv`
 
-**Бот запущен и доступен 24/7**
+## Project Structure
 
-👉 [@CSharpMasterBot](https://t.me/CSharpMasterBot)
-
-</div>
-
-## 🛠 Технологии и библиотеки
-
-*   **Язык:** Python 3.11.9
-*   **Фреймворк:** [aiogram 3.x](https://docs.aiogram.dev/) (Асинхронный фреймворк для Telegram API)
-*   **Архитектура:** FSM (Finite State Machine), Routers
-*   **Для защиты секретных данных:** `python-dotenv` 
-
-## 📁 Структура проекта
-
-```
+```text
 tg_bot_v2/
-├── main.py                 # Точка входа
-├── requirements.txt        # Зависимости
-├── .env.example           # Пример переменных окружения
-├── .gitignore             # Git исключения
-├── handlers/              # Обработчики событий
-│   ├── base_handlers.py   # Основные команды
-│   ├── quiz_handlers.py   # Логика тестов
-│   └── admin_handlers.py  # Админ-команды
-├── keyboards/             # Клавиатуры и кнопки
-│   └── builder.py         # Построение интерфейса
-├── utils/                 # Служебные функции
-│   └── json_manager.py    # Работа с данными
-└── data/                  # Данные
-    ├── content.json       # Вопросы и уровни
-    ├── users.json         # Прогресс пользователей
-    └── lessons/           # HTML файлы уроков
+├── main.py                 # Entry point
+├── requirements.txt        # Dependencies
+├── .env.example            # Example environment variables
+├── .gitignore              # Git ignore rules
+├── handlers/               # Event handlers
+│   ├── base_handlers.py    # Basic commands
+│   ├── quiz_handlers.py    # Quiz logic
+│   └── admin_handlers.py   # Admin commands
+├── keyboards/              # Keyboards and buttons
+│   └── builder.py          # Interface builder
+├── utils/                  # Utility functions
+│   └── json_manager.py     # Data management
+└── data/                   # Data (not included in the repository)
+    ├── content.json        # Questions and levels
+    ├── users.json          # User progress
+    └── lessons/            # HTML lesson files
 ```
 
-##  Быстрый старт
+## Quick Start
 
-### Требования
+### Requirements
+
 - Python 3.8+
-- Telegram Bot Token (от [@BotFather](https://t.me/botfather))
+- A Telegram Bot Token (from [@BotFather](https://t.me/botfather))
 
-### Установка
+### Installation
 
-1. Клонируйте репозиторий:
-```bash
-git clone https://github.com/ivandogf/tg_bot_v2.git
-cd tg_bot_v2
-```
+1. Clone the repository:
 
-2. Создайте виртуальное окружение:
-```bash
-python -m venv venv
-# Для Windows:
-venv\Scripts\activate
-# Для macOS/Linux:
-source venv/bin/activate
-```
+   ```bash
+   git clone https://github.com/ivandogf/tg_bot_v2.git
+   cd tg_bot_v2
+   ```
 
-3. Установите зависимости:
-```bash
-pip install -r requirements.txt
-```
+2. Create and activate a virtual environment:
 
-4. Создайте файл `.env` на основе `.env.example`:
-```bash
-cp .env.example .env
-```
+   ```bash
+   python -m venv venv
+   # On Windows:
+   venv\Scripts\activate
+   # On macOS/Linux:
+   source venv/bin/activate
+   ```
 
-5. Отредактируйте `.env` и добавьте ваши данные:
-```
-BOT_TOKEN=ваш_токен_бота
-ADMIN_IDS=ваш_telegram_id
-```
+3. Install the dependencies:
 
-6. Создайте файл `data/users.json` с пустым объектом (туда будет сохраняться информация о пользователях)
-```
-{}
-```
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-7. Запустите бота:
-```bash
-python main.py
-```
+4. Create a `.env` file based on `.env.example`:
 
-##  Автор
+   ```bash
+   cp .env.example .env
+   ```
 
-https://github.com/ivandogf
+5. Edit `.env` and add your credentials:
 
----
+   ```dotenv
+   BOT_TOKEN=your_bot_token
+   ADMIN_IDS=your_telegram_id
+   ```
 
-**Есть вопросы?** Обратитесь ко мне: [@ivangelioni](https://t.me/ivangelioni)
+6. Start the bot:
+
+   ```bash
+   python main.py
+   ```
